@@ -59,7 +59,7 @@ configuration. The plugin stores nothing of its own.
 
 - **DeepSeek Harness** with the `web` profile, launched with `dsh web` or, from
   a source checkout, `pnpm dsh web`.
-- **Archon v0.10.x server** reachable over HTTP. Install Archon with its own
+- **Archon v0.12.x server** reachable over HTTP. Install Archon with its own
   installer (`curl -fsSL https://archon.diy/install | bash`, or
   `irm https://archon.diy/install.ps1 | iex` on Windows) or run it from source
   with Bun. Start the server with `archon serve` (binary installs) or
@@ -156,7 +156,7 @@ CLI path below.
 4. Restart `dsh web`. Host bundles are only read at boot. Then refresh the
    browser. Open any session: the **Archon** tab is beside Chat and Trajectory,
    the ◆ icon is at the sidebar foot, and the tab header reads
-   `server ok · v0.10.x`.
+   `server ok · v0.12.x`.
 
 To remove the plugin, run `dsh plugin --profile web remove dsh-archon` and
 restart `dsh web`.
@@ -378,7 +378,7 @@ The live suites read `DSH_ARCHON_BASE_URL` and expect the DSH web GUI on
 
 `coleam00/Archon` was rewritten in 2025. The older Python task-management and
 RAG project lives on the `archive/v1-task-management-rag` branch. This plugin
-targets the current Bun and TypeScript server (v0.10.x) and its REST and SSE
+targets the current Bun and TypeScript server (v0.12.x) and its REST and SSE
 API only.
 
 ## License

@@ -86,12 +86,13 @@ try {
   assert.ok(sseSeen >= 1, 'dashboard SSE emitted a frame through the relay')
   console.log('  ok: /archon/api/stream/__dashboard__ relayed a data frame')
 
-  // 8. Upstream 404 passthrough (Hono returns plain "404 Not Found" for
-  //    unknown routes — status + body must round-trip regardless of shape).
-  const res4 = await fetch(relay('/archon/api/definitely-not-a-route'), { signal: AbortSignal.timeout(8000) })
+  // 8. Upstream non-2xx passthrough. Use a known API route with a missing
+  //    resource: Archon 0.12 serves an SPA HTML fallback (200) for unknown
+  //    paths, so an unknown route no longer produces a 404 to relay.
+  const res4 = await fetch(relay('/archon/api/workflows/runs/__no_such_run__'), { signal: AbortSignal.timeout(8000) })
   const text4 = await res4.text()
   assert.equal(res4.status, 404, 'upstream 404 preserved')
-  console.log(`  ok: unknown route -> ${res4.status} ${text4.slice(0, 40)}`)
+  console.log(`  ok: missing run -> ${res4.status} ${text4.slice(0, 40)}`)
 
   // 5. POST passthrough with JSON body (the M1 write path): create a web
   //    conversation through the relay — Archon's DB write, no git needed.

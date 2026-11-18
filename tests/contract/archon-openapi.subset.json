@@ -1,5 +1,5 @@
 {
-  "archonVersion": "0.10.1",
+  "archonVersion": "0.12.1",
   "openapi": "3.0.0",
   "title": "Archon API",
   "operations": {
@@ -12,7 +12,23 @@
             "string"
           ],
           "adapter": "string",
-          "concurrency": {},
+          "attentionDestinations": [
+            "object"
+          ],
+          "concurrency": {
+            "active": "number",
+            "maxConcurrent": "number",
+            "oldestActiveAgeMs": "number",
+            "oldestQueuedAgeMs": "number",
+            "queuedTotal": "number",
+            "__required": [
+              "active",
+              "maxConcurrent",
+              "oldestActiveAgeMs",
+              "oldestQueuedAgeMs",
+              "queuedTotal"
+            ]
+          },
           "is_docker": "boolean",
           "is_wsl": "boolean",
           "runningWorkflows": "number",
@@ -27,6 +43,7 @@
             ]
           },
           "status": "string",
+          "storeId": "string",
           "version": "string",
           "wsl_distro": "string",
           "__required": [
@@ -81,8 +98,23 @@
     "POST /api/codebases": {
       "use": "register project",
       "request": {
-        "path": "string",
-        "url": "string"
+        "oneOf": [
+          {
+            "base_branch": "string",
+            "url": "string",
+            "__required": [
+              "url"
+            ]
+          },
+          {
+            "base_branch": "string",
+            "folder": "boolean",
+            "path": "string",
+            "__required": [
+              "path"
+            ]
+          }
+        ]
       },
       "responses": {
         "200": {
@@ -158,6 +190,12 @@
           ]
         },
         "404": {
+          "error": "string",
+          "__required": [
+            "error"
+          ]
+        },
+        "409": {
           "error": "string",
           "__required": [
             "error"
@@ -269,7 +307,33 @@
     },
     "POST /api/workflows/{name}/run": {
       "use": "launch a run",
-      "request": null,
+      "request": {
+        "adopt_run_id": "string",
+        "aliases": {},
+        "config": {
+          "aliases": "object",
+          "assistant": "string",
+          "assistants": "object",
+          "defaultAssistant": "string",
+          "docs": "object",
+          "env": "object",
+          "tiers": "object",
+          "workflows": "object"
+        },
+        "conversationId": "string",
+        "inputs": {},
+        "message": "string",
+        "supersedes_run_id": "string",
+        "tiers": {
+          "large": "string",
+          "medium": "string",
+          "small": "string"
+        },
+        "__required": [
+          "conversationId",
+          "message"
+        ]
+      },
       "responses": {
         "200": {
           "accepted": "boolean",
@@ -285,7 +349,25 @@
             "error"
           ]
         },
+        "401": {
+          "error": "string",
+          "__required": [
+            "error"
+          ]
+        },
+        "404": {
+          "error": "string",
+          "__required": [
+            "error"
+          ]
+        },
         "500": {
+          "error": "string",
+          "__required": [
+            "error"
+          ]
+        },
+        "503": {
           "error": "string",
           "__required": [
             "error"
@@ -344,7 +426,13 @@
     "POST /api/workflows/runs/{runId}/approve": {
       "use": "run control",
       "request": {
-        "comment": "string"
+        "comment": "string",
+        "expectedGate": {
+          "oneOf": [
+            "string",
+            "object"
+          ]
+        }
       },
       "responses": {
         "200": {
@@ -355,13 +443,20 @@
             "success"
           ]
         },
-        "400": {
+        "400": "?",
+        "403": {
           "error": "string",
           "__required": [
             "error"
           ]
         },
         "404": {
+          "error": "string",
+          "__required": [
+            "error"
+          ]
+        },
+        "409": {
           "error": "string",
           "__required": [
             "error"
@@ -378,6 +473,12 @@
     "POST /api/workflows/runs/{runId}/reject": {
       "use": "run control",
       "request": {
+        "expectedGate": {
+          "oneOf": [
+            "string",
+            "object"
+          ]
+        },
         "reason": "string"
       },
       "responses": {
@@ -389,13 +490,20 @@
             "success"
           ]
         },
-        "400": {
+        "400": "?",
+        "403": {
           "error": "string",
           "__required": [
             "error"
           ]
         },
         "404": {
+          "error": "string",
+          "__required": [
+            "error"
+          ]
+        },
+        "409": {
           "error": "string",
           "__required": [
             "error"
@@ -427,7 +535,19 @@
             "error"
           ]
         },
+        "403": {
+          "error": "string",
+          "__required": [
+            "error"
+          ]
+        },
         "404": {
+          "error": "string",
+          "__required": [
+            "error"
+          ]
+        },
+        "409": {
           "error": "string",
           "__required": [
             "error"
@@ -459,7 +579,19 @@
             "error"
           ]
         },
+        "403": {
+          "error": "string",
+          "__required": [
+            "error"
+          ]
+        },
         "404": {
+          "error": "string",
+          "__required": [
+            "error"
+          ]
+        },
+        "409": {
           "error": "string",
           "__required": [
             "error"
@@ -491,7 +623,19 @@
             "error"
           ]
         },
+        "403": {
+          "error": "string",
+          "__required": [
+            "error"
+          ]
+        },
         "404": {
+          "error": "string",
+          "__required": [
+            "error"
+          ]
+        },
+        "409": {
           "error": "string",
           "__required": [
             "error"
@@ -575,7 +719,19 @@
             ]
           }
         ],
+        "401": {
+          "error": "string",
+          "__required": [
+            "error"
+          ]
+        },
         "500": {
+          "error": "string",
+          "__required": [
+            "error"
+          ]
+        },
+        "503": {
           "error": "string",
           "__required": [
             "error"
@@ -605,7 +761,19 @@
             "error"
           ]
         },
+        "401": {
+          "error": "string",
+          "__required": [
+            "error"
+          ]
+        },
         "500": {
+          "error": "string",
+          "__required": [
+            "error"
+          ]
+        },
+        "503": {
           "error": "string",
           "__required": [
             "error"
@@ -637,6 +805,12 @@
             ]
           }
         ],
+        "401": {
+          "error": "string",
+          "__required": [
+            "error"
+          ]
+        },
         "404": {
           "error": "string",
           "__required": [
@@ -648,12 +822,23 @@
           "__required": [
             "error"
           ]
+        },
+        "503": {
+          "error": "string",
+          "__required": [
+            "error"
+          ]
         }
       }
     },
     "POST /api/conversations/{id}/message": {
       "use": "send chat message",
-      "request": null,
+      "request": {
+        "message": "string",
+        "__required": [
+          "message"
+        ]
+      },
       "responses": {
         "200": {
           "accepted": "boolean",
@@ -669,7 +854,25 @@
             "error"
           ]
         },
+        "401": {
+          "error": "string",
+          "__required": [
+            "error"
+          ]
+        },
+        "404": {
+          "error": "string",
+          "__required": [
+            "error"
+          ]
+        },
         "500": {
+          "error": "string",
+          "__required": [
+            "error"
+          ]
+        },
+        "503": {
           "error": "string",
           "__required": [
             "error"
@@ -693,7 +896,6 @@
             "tierDefaults": "object",
             "tiers": "object",
             "__required": [
-              "assistant",
               "assistants",
               "botName",
               "concurrency",
@@ -734,7 +936,6 @@
             "tierDefaults": "object",
             "tiers": "object",
             "__required": [
-              "assistant",
               "assistants",
               "botName",
               "concurrency",
